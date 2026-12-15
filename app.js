@@ -69,9 +69,9 @@ function stats(){
 }
 function results(){
   const total=sum(s.score);
-  const text=`Vaguely ${day}: ${total}/${max()}\n`+QS.map((q,i)=>words(i).map((x,j)=>s.r[i].includes(j)?"🟨":"⬛").join("")+(s.score[i]?" ✅":" ❌")).join("\n");
+  const text=`Vaguely ${day}: ${total}/${max()}\n`+QS.map((q,i)=>words(i).map((x,j)=>s.r[i].includes(j)?"🟨":"⬛").join("")+(s.score[i]?" ✅":" ❌")).join("\n")+"\nPlay: https://Scr0t.github.io/vaguely";
   $("app").innerHTML=`<div class="alert ${total?"alert-success":"alert-secondary"} text-center"><h2 class="h5">Today’s score</h2><div class="display-3 fw-bold">${total}<span class="fs-4"> / ${max()}</span></div></div>
-  <textarea class="form-control mb-2" rows="4" readonly id="t" aria-label="Your result">${text}</textarea><button class="btn btn-primary w-100" id="copy">Copy result</button>
+  <textarea class="form-control mb-2" rows="5 readonly id="t" aria-label="Your result">${text}</textarea><button class="btn btn-primary w-100" id="copy">Copy result</button>
   <h2 class="h4 mt-4">Your stats</h2><div class="row row-cols-2 g-2">${stats().map(([k,v])=>`<div class="col"><div class="card h-100 text-center"><div class="card-body p-2"><div class="fs-2 fw-bold text-success">${v}</div><div class="small">${k}</div></div></div></div>`).join("")}</div>`;
   $("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText(text);b.textContent="Copied! ✓";b.classList.replace("btn-primary","btn-success")}catch(e){$("t").select();b.textContent="Couldn’t copy. Copy the selected text above.";b.classList.replace("btn-primary","btn-warning")}};
 }
