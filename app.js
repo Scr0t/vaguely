@@ -69,7 +69,7 @@ function stats(){
 }
 function results(){
   const total=sum(s.score);
-  const text=`Vaguely ${day}: ${total}/${max()}\n`+QS.map((q,i)=>words(i).map((x,j)=>s.r[i].includes(j)?"🟨":"⬛").join("")+(s.score[i]?" ✅":" ❌")).join("\n")+"\nPlay: https://Scr0t.github.io/vaguely";
+  const text=`Vaguely ${day}: ${total}/${max()}\n`+QS.map((q,i)=>words(i).map((x,j)=>s.r[i].includes(j)?"🟨":"⬛").join("")+(s.score[i]?" ✅":" ❌")).join("\n")+"\nhttps://play-vaguely.app";
   $("app").innerHTML=`<div class="alert ${total?"alert-success":"alert-secondary"} text-center"><h2 class="h5">Today’s score</h2><div class="display-3 fw-bold">${total}<span class="fs-4"> / ${max()}</span></div></div>
   <ul class="list-group mb-3">${QS.map((q,i)=>`<li class="list-group-item d-flex justify-content-between align-items-start gap-2"><span>${words(i).map((x,j)=>s.r[i].includes(j)?`<strong>${x}</strong>`:"_").join(" ")}</span><span>${s.score[i]>0?"✅":"❌"}</span></li>`).join("")}</ul>
   <button class="btn btn-primary w-100" id="copy">Share score</button><div id="fallback"></div>
