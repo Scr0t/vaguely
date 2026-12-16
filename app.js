@@ -73,7 +73,9 @@ function results(){
   $("app").innerHTML=`<div class="alert ${total?"alert-success":"alert-secondary"} text-center"><h2 class="h5">Today’s score</h2><div class="display-3 fw-bold">${total}<span class="fs-4"> / ${max()}</span></div></div>
   <ul class="list-group mb-3">${QS.map((q,i)=>`<li class="list-group-item d-flex justify-content-between align-items-start gap-2"><span>${words(i).map((x,j)=>s.r[i].includes(j)?`<strong>${x}</strong>`:"_").join(" ")}</span><span>${s.score[i]>0?"✅":"❌"}</span></li>`).join("")}</ul>
   <button class="btn btn-primary w-100" id="copy">Share score</button><div id="fallback"></div>
-  <h2 class="h4 mt-4">Your stats</h2><div class="row row-cols-2 g-2">${stats().map(([k,v])=>`<div class="col"><div class="card h-100 text-center"><div class="card-body p-2"><div class="fs-2 fw-bold text-success">${v}</div><div class="small">${k}</div></div></div></div>`).join("")}</div>`;
+  <h2 class="h4 mt-4">Your stats</h2><div class="row row-cols-2 g-2">${stats().map(([k,v])=>`<div class="col"><div class="card h-100 text-center"><div class="card-body p-2"><div class="fs-2 fw-bold text-success">${v}</div><div class="small">${k}</div></div></div></div>`).join("")}</div>
+  <div class="pb-5 mb-3"></div>
+  <footer class="fixed-bottom bg-body-tertiary border-top text-center py-2"><a href="https://bsky.app/profile/scr0t.bsky.social" target="_blank" rel="noopener">Follow me on Bluesky</a></footer>`;
   $("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText(text);b.textContent="Copied! ✓";b.classList.replace("btn-primary","btn-success")}catch(e){$("fallback").innerHTML=`<textarea class="form-control mt-2" rows="4" readonly id="t" aria-label="Your result">${text}</textarea>`;$("t").select();b.textContent="Couldn’t copy. Copy the text below.";b.classList.replace("btn-primary","btn-warning")}};
 }
 async function load(){
