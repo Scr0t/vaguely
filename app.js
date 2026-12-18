@@ -16,6 +16,9 @@ function distance(a,b){
   return d[a.length][b.length];
 }
 function matchesAnswer(guess,answer){
+  const withoutThe=text=>text.replace(/^the\s+/,"");
+  guess=withoutThe(guess);
+  answer=withoutThe(answer);
   const allowed=answer.length<=4?0:answer.length<=7?1:2;
   return distance(guess,answer)<=allowed;
 }
