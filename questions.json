@@ -88,16 +88,16 @@
     "date": "2026-12-19",
     "questions": [
       {
-        "text": "Which is the largest hot desert found anywhere on Earth?",
-        "answers": ["sahara"]
+        "text": "Who was the first woman to win a nobel prize?",
+        "answers": ["marie curie", "curie"]
       },
       {
         "text": "Which Italian city is famous for its canals and gondolas?",
         "answers": ["venice"]
       },
       {
-        "text": "Which Shakespeare play is about a Danish prince seeking revenge?",
-        "answers": ["hamlet"]
+        "text": "Which Shakespeare play is about two young, star crossed lovers?",
+        "answers": ["romeo and juliet", "romeo & juliet"]
       }
     ]
   },
@@ -105,16 +105,155 @@
     "date": "2026-12-20",
     "questions": [
       {
+        "text": "What is the name of the smallest country on earth?",
+        "answers": ["vatican city", "vatican"]
+      },
+      {
+        "text": "What is the name of the galaxy that we inhabit?",
+        "answers": ["the milky way"]
+      },
+      {
+        "text": "How many stripes are on the flag of the USA?",
+        "answers": ["13", "thirteen"],
+        "exact": true
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "questions": [
+      {
+        "text": "Which technology company was founded by Steve Jobs in 1976?",
+        "answers": ["apple"]
+      },
+      {
+        "text": "Neil Armstrong was the first ever person to walk where?",
+        "answers": ["the moon"]
+      },
+      {
+        "text": "Which city was destroyed by the eruption of Mount Vesuvius?",
+        "answers": ["pompeii"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "questions": [
+      {
+        "text": "Which famous German scientist proposed the theory of general relativity?",
+        "answers": ["albert einstein", "einstein"]
+      },
+      {
+        "text": "Kurt Cobain was the lead singer of which grunge band?",
+        "answers": ["nirvana"]
+      },
+      {
+        "text": "In the Star Wars film series, what species is Chewbacca?",
+        "answers": ["wookiee"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "questions": [
+      {
+        "text": "What is the largest internal organ in the human body?",
+        "answers": ["liver"]
+      },
+      {
+        "text": "Which force keeps the planets in orbit around the sun?",
+        "answers": ["gravity"]
+      },
+      {
+        "text": "Which canal connects the Mediterranean Sea to the Red Sea?",
+        "answers": ["suez canal", "suez"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "questions": [
+      {
+        "text": "Petra is an ancient city found in which modern country?",
+        "answers": ["jordan"]
+      },
+      {
+        "text": "Which language has the most native speakers in the world?",
+        "answers": ["mandarin", "mandarin chinese"]
+      },
+      {
+        "text": "Which band had members named john, ringo, george and paul?",
+        "answers": ["beatles"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "questions": [
+      {
+        "text": "Which famous reindeer is known for his glowing red nose?",
+        "answers": ["rudolph"]
+      },
+      {
         "text": "Which Christmas plant are people traditionally meant to kiss under?",
         "answers": ["mistletoe"]
       },
       {
-        "text": "What is the name of the galaxy that contains Earth?",
-        "answers": ["milky way"]
+        "text": "Which fast food chain do Japanese people eat on Christmas?",
+        "answers": ["kfc"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "questions": [
+      {
+        "text": "How many triple word tiles are on a scrabble board?",
+        "answers": ["8", "eight"],
+        "exact": true
       },
       {
-        "text": "Which famous reindeer is known for his glowing red nose?",
-        "answers": ["rudolph"]
+        "text": "Which animated film features a clownfish searching for his son?",
+        "answers": ["finding nemo"]
+      },
+      {
+        "text": "foil, epee or sabre are equipment used in which sport?",
+        "answers": ["fencing"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "questions": [
+      {
+        "text": "Which Mexican, alcoholic spirit is made from the agave plant?",
+        "answers": ["tequila"]
+      },
+      {
+        "text": "Who was the director of Jaws, ET and Jurassic Park?",
+        "answers": ["steven spielberg", "spielberg"]
+      },
+      {
+        "text": "Which artist has albums titled Fearless, Speak Now and Red?",
+        "answers": ["taylor swift", "swift"]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "questions": [
+      {
+        "text": "How many keys are on a standard full size piano?",
+        "answers": ["88", "eighty eight", "eighty-eight"],
+        "exact": true
+      },
+      {
+        "text": "Which animated sitcom is set in the town of Springfield?",
+        "answers": ["the simpsons"]
+      },
+      {
+        "text": "bouillabaisse is a traditional dish associated with which European country?",
+        "answers": ["france"]
       }
     ]
   }
