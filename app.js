@@ -15,9 +15,13 @@ function distance(a,b){
   }
   return d[a.length][b.length];
 }
-function isCorrect(guess,answer){
+function matchesAnswer(guess,answer){
   const allowed=answer.length<=4?0:answer.length<=7?1:2;
   return distance(guess,answer)<=allowed;
+}
+// A question can list several accepted answers
+function isCorrect(guess,answers){
+  return answers.some(answer=>matchesAnswer(guess,answer));
 }
 const words=i=>QS[i].text.split(" ");
 const value=i=>words(i).length+1-s.r[i].length;
@@ -32,13 +36,13 @@ function render(){
   const won=s.score[i]>0;
   $("app").innerHTML=`<p>Question ${i+1} of ${QS.length}. ${done?"":s.r[i].length?`A correct guess now scores <b>${value(i)}</b>.`:"Tap a blank to reveal a word."}</p>
   <div class="d-flex flex-wrap gap-2 my-4">${w.map((x,j)=>done||s.r[i].includes(j)?`<span class="btn fs-4 pe-none ${won?"btn-success":j===last&&!done?"btn-warning":"btn-outline-secondary"}">${x}</span>`:`<button class="btn btn-secondary fs-4" data-j="${j}" aria-label="Reveal word ${j+1}"><span class="invisible">${x}</span></button>`).join("")}</div>
-  ${done?`<div class="alert ${won?"alert-success text-center":"alert-secondary"}" role="status">${won?`<div class="display-6 fw-bold">🎉 Correct!</div><div class="fs-4">+${s.score[i]} point${s.score[i]===1?"":"s"}</div>`:"<b>No points this time.</b>"}<div>The answer is <b class="text-capitalize">${QS[i].answer}</b>.</div></div><button class="btn ${won?"btn-success":"btn-primary"} btn-lg w-100" id="next">${i<QS.length-1?"Next question":"See results"}</button>`:`<div class="input-group mb-2"><input class="form-control" id="g" placeholder="${s.can?"Answer the question":"Reveal a word first"}" aria-label="Your answer to the question" autocomplete="off" ${s.can?"":"disabled"}><button class="btn btn-primary" id="go" ${s.can?"":"disabled"}>Guess</button></div>`}  <p id="msg" class="text-danger" role="status">${s.msg}</p>${done?"":'<div class="text-end"><button class="btn btn-link btn-sm text-secondary" id="quit" data-bs-toggle="modal" data-bs-target="#confirm">Give up</button></div>'}`;
+  ${done?`<div class="alert ${won?"alert-success text-center":"alert-secondary"}" role="status">${won?`<div class="display-6 fw-bold">🎉 Correct!</div><div class="fs-4">+${s.score[i]} point${s.score[i]===1?"":"s"}</div>`:"<b>No points this time.</b>"}<div>The answer is <b class="text-capitalize">${QS[i].answers[0]}</b>.</div></div><button class="btn ${won?"btn-success":"btn-primary"} btn-lg w-100" id="next">${i<QS.length-1?"Next question":"See results"}</button>`:`<div class="input-group mb-2"><input class="form-control" id="g" placeholder="${s.can?"Answer the question":"Reveal a word first"}" aria-label="Your answer to the question" autocomplete="off" ${s.can?"":"disabled"}><button class="btn btn-primary" id="go" ${s.can?"":"disabled"}>Guess</button></div>`}  <p id="msg" class="text-danger" role="status">${s.msg}</p>${done?"":'<div class="text-end"><button class="btn btn-link btn-sm text-secondary" id="quit" data-bs-toggle="modal" data-bs-target="#confirm">Give up</button></div>'}`;
   document.querySelectorAll("button[data-j]").forEach(b=>b.onclick=()=>{s.r[i].push(+b.dataset.j);s.can=true;s.msg="";render()});
   if(done){$("next").onclick=()=>{s.q++;s.can=false;s.msg="";render()};return}
   const guess=()=>{
     const g=$("g").value.toLowerCase().trim();if(!g||!s.can)return;
     s.can=false;
-    if(isCorrect(g,QS[i].answer)){s.score[i]=value(i);s.msg=""}
+    if(isCorrect(g,QS[i].answers)){s.score[i]=value(i);s.msg=""}
     else if(all){s.score[i]=0;s.msg="That was your last guess."}
     else s.msg="Not quite. Reveal another word to guess again.";
     render();
