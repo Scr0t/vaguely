@@ -23,7 +23,8 @@ function matchesAnswer(guess,answer){
   return distance(guess,answer)<=allowed;
 }
 // A question can list several accepted answers
-function isCorrect(guess,answers){
+function isCorrect(guess,answers,exact=false){
+  if(exact)return answers.includes(guess);
   return answers.some(answer=>matchesAnswer(guess,answer));
 }
 const words=i=>QS[i].text.split(" ");
@@ -45,7 +46,7 @@ function render(){
   const guess=()=>{
     const g=$("g").value.toLowerCase().trim();if(!g||!s.can)return;
     s.can=false;
-    if(isCorrect(g,QS[i].answers)){s.score[i]=value(i);s.msg=""}
+    if(isCorrect(g,QS[i].answers,QS[i].exact)){s.score[i]=value(i);s.msg=""}
     else if(all){s.score[i]=0;s.msg="That was your last guess."}
     else s.msg="Not quite. Reveal another word to guess again.";
     render();
